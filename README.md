@@ -38,7 +38,7 @@ Replace this picture with your own. Take a screenshot of the finished welcome sc
 
 ## AI note
 
-Used AI for step by step guidance on Flutter UI concepts".gi
+I used AI to understand the TODOs, fix a few errors, and check my git commands.
 
 ## Next weeks
 
