@@ -26,10 +26,23 @@ class _NameFormScreenState extends State<NameFormScreen> {
   // TODO 3: A controller must be released when the screen goes away, or it
   // leaks. Override `dispose`: call `_nameController.dispose()`, then
   // `super.dispose()` last. Put the method here, above `_validateName`.
-
+@override
+void dispose() {
+  _nameController.dispose();
+  super.dispose();
+}
   /// Returns null when the name is fine, or the message to show under the
   /// field. The Form calls it with the field's text when it validates.
   String? _validateName(String? value) {
+    final trimmed = value?.trim() ?? '';
+    if (trimmed.isEmpty) {
+      return 'Please enter your name.';
+      }
+      if (trimmed.length < 2) {
+        return 'A name needs at least 2 letters.';
+      }
+      
+    
     // TODO 4: Trim `value` (it may be null: use `?.` and `?? ''`). Return
     // 'Please enter your name.' if the trimmed name is empty, and
     // 'A name needs at least 2 letters.' if it is shorter than 2 characters.
@@ -43,6 +56,9 @@ class _NameFormScreenState extends State<NameFormScreen> {
     // runs every field's validator and returns true when all of them returned
     // null. If it does, call `widget.onSubmit` with the trimmed text of
     // `_nameController`.
+    if (_formKey.currentState!.validate()) {
+      widget.onSubmit(_nameController.text.trim());
+    }
   }
 
   @override
